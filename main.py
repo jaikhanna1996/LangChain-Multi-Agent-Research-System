@@ -1,7 +1,16 @@
-from src.tools.tools import scrape_url, web_search
+import sys
 
-web_results = web_search.invoke({"query": "hi what is the weather in delhi"})
-print(web_results)
+from src.pipeline.pipeline import run_research_pipeline
 
-scrape_results = scrape_url.invoke({"url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"})
-print(scrape_results)
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(errors="backslashreplace")
+
+topic = "gta 6 game and its popularity among the people"
+
+state = run_research_pipeline(topic)
+
+print("\n=== Research Report ===\n")
+print(state["report"])
+
+print("\n=== Critic Feedback ===\n")
+print(state["critic_feedback"])
