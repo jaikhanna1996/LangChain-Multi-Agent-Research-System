@@ -1,0 +1,15 @@
+langchain
+langchain-community
+langchain-core
+langchain-openai
+langchain-tavily
+duckduckgo-search
+requests
+tavily-python
+python-dotenv
+langchainhub
+
+beautifulsoup4
+readability-lxml
+trafilatura
+lxml
